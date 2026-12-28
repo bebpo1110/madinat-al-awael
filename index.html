@@ -187,6 +187,20 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid rgba(255,255,255,.0
   .df-torch,.df-flag,.star{animation:none!important}
 }
 
+/* ---------- static join CTA (works without JS) ---------- */
+#joinBox{display:none}
+.cta{margin:14px auto 0;max-width:620px;text-align:center}
+.cta a.ctabtn{
+  display:block;width:100%;box-sizing:border-box;padding:18px 20px;border-radius:16px;
+  background:linear-gradient(180deg,#f8dc95,#e0a83c);color:#1a1206;
+  font-size:18px;font-weight:900;line-height:1.3;text-decoration:none;
+  border:1px solid #f6d488;box-shadow:0 14px 34px rgba(240,194,90,.28);
+}
+.cta a.ctabtn:active{transform:translateY(1px)}
+.cta .ctaline{margin-top:9px;font-size:12.5px;color:#b6af9f;line-height:1.9}
+.cta .ctaline a{color:var(--gold);text-decoration:underline;word-break:break-all}
+.cta.bottom{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07)}
+@media(max-width:640px){ .cta a.ctabtn{font-size:17px;padding:16px 14px} }
 /* ---------- modal ---------- */
 #modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
 #modal.on{display:flex}
@@ -255,12 +269,17 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid rgba(255,255,255,.0
     <div class="hint">لو اسمك لسه مش في المدينة، هتلاقي معاينة لبيتك وطريقة الانضمام.</div>
   </div>
 
+  <div class="cta" id="ctaTop">
+    <a class="ctabtn" href="https://forms.gle/2nTEjSLpv9EU6k7D6" target="_blank" rel="noopener">سجّل اسمك في المدينة — دقيقة واحدة</a>
+    <div class="ctaline">الفورم مجاني ومفتوح لأي حد: <a href="https://forms.gle/2nTEjSLpv9EU6k7D6" target="_blank" rel="noopener">forms.gle/2nTEjSLpv9EU6k7D6</a></div>
+  </div>
+
   <div class="join" id="joinBox">
     <div>
       <b>عايز بيتك في المدينة؟</b>
       <small id="joinNote">سجّل اسمك في الفورم (دقيقة واحدة)، وبعدها بنراجع ونضيف بيتك برقمه.</small>
     </div>
-    <span id="joinSlot"></span>
+    <span id="joinSlot"><a class="joinbtn" href="https://forms.gle/2nTEjSLpv9EU6k7D6" target="_blank" rel="noopener">سجّل اسمك</a></span>
   </div>
 
   <div class="mapcard">
@@ -301,6 +320,11 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid rgba(255,255,255,.0
       <div><b>كومنت = طيارة</b>الكومنت بيرفع طيارة فوق السور.</div>
     </div>
   </section>
+
+  <div class="cta bottom" id="ctaBottom">
+    <a class="ctabtn" href="https://forms.gle/2nTEjSLpv9EU6k7D6" target="_blank" rel="noopener">سجّل اسمك وبيتك يتبني في المدينة</a>
+    <div class="ctaline">الفورم: <a href="https://forms.gle/2nTEjSLpv9EU6k7D6" target="_blank" rel="noopener">forms.gle/2nTEjSLpv9EU6k7D6</a> — مجاني، ومفيش أي بيانات دفع.</div>
+  </div>
 
 
   <section>
@@ -766,7 +790,7 @@ function joinBtnHTML(){
 function initJoin(){
   document.getElementById('joinSlot').innerHTML=joinBtnHTML();
   if(!FORM_URL){
-    document.getElementById('joinNote').textContent='الفورم لسه بيتجهز. أول ما اللينك يخلص هيظهر هنا وفي وصف الفيديو.';
+    document.getElementById('joinNote').textContent='سجّل اسمك من الزرار اللي فوق أو من اللينك اللي تحت.';
   }
   if(CITY.demo){
     document.getElementById('demoBadge').style.display='block';
